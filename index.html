@@ -156,7 +156,7 @@ const cap=s=>String(s||'').replace(/^./,c=>c.toUpperCase());
 const UNITS='g|kg|mg|ml|l|litre|litres|liter|liters|tsp|teaspoons?|tbsp|tablespoons?|cups?|oz|ounces?|lb|lbs|pounds?|cloves?|cans?|tins?|pinch|pinches|handfuls?|bunch(?:es)?|slices?|packs?|packets?|sticks?|pieces?|large|medium|small';
 const FR={'½':.5,'⅓':1/3,'⅔':2/3,'¼':.25,'¾':.75,'⅛':.125};
 function parseLine(raw){
-  let s=String(raw).trim().replace(/^[-•*]\s*/,'');if(!s)return null;
+  let s=String(raw).trim().replace(/^[-•*▢□☐✓·]\s*/,'');if(!s)return null;
   let opt=/\boptional\b/i.test(s);s=s.replace(/\(?\boptional\b\)?/ig,'').trim();
   let amt=null,m=s.match(/^(\d+\s+\d\/\d|\d+\/\d|\d*\.?\d+\s*[½⅓⅔¼¾⅛]?|[½⅓⅔¼¾⅛])\s*/);
   if(m){const t=m[1].trim();amt=t.split(/\s+/).reduce((a,p)=>a+(p.includes('/')?(+p.split('/')[0])/(+p.split('/')[1]):p.replace(/[½⅓⅔¼¾⅛]/,'')?parseFloat(p)+(FR[p.slice(-1)]||0):FR[p]),0);s=s.slice(m[0].length)}
@@ -388,7 +388,7 @@ function vGrocery(){
 }
 function vRecipes(){
   const all=[...S.recipes.entries()];
-  let h='<div class="btns"><button class="btn pri" id="newrec">New recipe</button><button class="btn" id="imprec">Import</button></div>';
+  let h='<div class="btns"><button class="btn pri" id="newrec">New recipe</button><button class="btn" id="pasterec">Paste a recipe</button><button class="btn" id="imprec">Import with Claude</button></div>';
   if(!all.length)return h+'<div class="empty">Your binder is empty. Write a recipe, or import one by pasting its text or photographing a cookbook page.</div>';
   const sc=all.map(([id,r])=>[id,r,score(r)]);
   const ready=sc.filter(x=>x[2].miss===0&&x[2].req>0),near=sc.filter(x=>x[2].miss>0&&x[2].miss<=2),soon=sc.filter(x=>x[2].soon);
@@ -441,6 +441,7 @@ V.addEventListener('click',e=>{
   else if(b.id==='copylist')copyList();
   else if(b.id==='newrec')editRecipe();
   else if(b.id==='imprec')importRecipe();
+  else if(b.id==='pasterec')pasteRecipe();
   else if(d.rec)showRecipe(d.rec);
   else if('rtag' in d){rtag=d.rtag;render()}
   else if(d.addday)pickRecipe(d.addday);
@@ -586,6 +587,71 @@ function editRecipe(rid,pre){
       const data={...old,...(pre&&!rid?{src:pre.src||'',orig:pre.orig||null}:{}),title,servings:+$('#x-s').value||4,prep:+$('#x-p').value||'',cook:+$('#x-c').value||'',tags:$('#x-g').value.split(',').map(t=>t.trim().toLowerCase()).filter(Boolean),lines,steps:$('#x-st').value.split('\n').map(s=>s.trim().replace(/^\d+[.)]\s*/,'')).filter(Boolean),original:old.original??!pre,notes:old.notes||[],fav:!!old.fav,created:old.created||Date.now(),updated:Date.now()};
       act('Saved '+title,()=>put('recipes',id,data)).then(()=>mapRecipe(id));
       showRecipe(id);
+    };
+  });
+}
+/* ---------- paste a recipe (no AI) ---------- */
+const AMT=/^\s*[-•*▢□☐✓·]?\s*(\d|[½⅓⅔¼¾⅛]|a\s|an\s|one\s|two\s|three\s|half\s|pinch|handful|dash)/i;
+const UNITW=new RegExp('\\b('+UNITS.replace(/\|(large|medium|small)/g,'')+'|grams?|kilograms?|millilit(re|er)s?)\\b','i');
+const H_ING=/^(ingredients?|what you('ll| will)? need|you('ll| will)? need|shopping list)\b[\s:]*$/i;
+const H_STEP=/^(method|directions?|instructions?|steps?|preparation|how to (make|cook)( it)?|to make)\b[\s:]*$/i;
+const H_SKIP=/^(notes?|tips?|nutrition( facts| info(rmation)?)?|equipment|storage|serving suggestions?)\b[\s:]*$/i;
+const NUMSTEP=/^\s*(step\s*)?\d{1,2}\s*[.):-]\s*|^\s*step\s*\d{1,2}\s*/i;
+function splitRecipe(text){
+  const raw=String(text).replace(/\r/g,'').split('\n').map(l=>l.replace(/\s+/g,' ').trim());
+  const r={title:'',servings:null,prep:'',cook:'',ing:[],steps:[]};
+  const toMin=(n,u)=>Math.round(parseFloat(n)*(/^h/i.test(u)?60:1));
+  let mode=null,sawHeader=false,cur=null;
+  const meta=l=>{
+    let m,hit=false;
+    if((m=l.match(/\b(serves|servings?|yield|makes|portions?)\s*:?\s*(\d+)/i))||(m=l.match(/\b(\d+)\s*(servings|portions|people)\b/i))){r.servings=+(m[2]||m[1]);hit=true}
+    if(m=l.match(/\bprep(aration)?( time)?\s*:?\s*(\d+(\.\d+)?)\s*(h|hr|hours?|m|mins?|minutes?)\b/i)){r.prep=toMin(m[3],m[5]);hit=true}
+    if(m=l.match(/\bcook(ing)?( time)?\s*:?\s*(\d+(\.\d+)?)\s*(h|hr|hours?|m|mins?|minutes?)\b/i)){r.cook=toMin(m[3],m[5]);hit=true}
+    return hit&&l.length<80;
+  };
+  const lines=raw.filter(Boolean);
+  for(const l of lines)if(H_ING.test(l)||H_STEP.test(l))sawHeader=true;
+  const isIng=l=>l.length<90&&(AMT.test(l)||UNITW.test(l)&&l.length<60)&&!/[.!?]$/.test(l.replace(/\(.*\)$/,'').trim())||/^[-•*▢□☐✓·]/.test(l)&&l.length<70;
+  for(let i=0;i<lines.length;i++){
+    const l=lines[i];
+    if(H_ING.test(l)){mode='ing';cur=null;continue}
+    if(H_STEP.test(l)){mode='step';cur=null;continue}
+    if(H_SKIP.test(l)){mode='skip';continue}
+    if(meta(l))continue;
+    if(mode==='skip')continue;
+    if(!r.title&&!mode&&!isIng(l)&&!NUMSTEP.test(l)&&l.length<70){r.title=l.replace(/[:.]$/,'');continue}
+    const pi=r.ing.length-1;
+    if(cur==='ing'&&mode!=='step'&&pi>=0&&!AMT.test(l)&&!NUMSTEP.test(l)&&l.length<45&&(/,$/.test(r.ing[pi])||/^[a-z(]/.test(l))){r.ing[pi]=r.ing[pi].replace(/,$/,'')+', '+l;continue}
+    let m=mode;
+    if(!sawHeader)m=NUMSTEP.test(l)?'step':isIng(l)?'ing':cur==='step'||l.length>60||/[.!?]$/.test(l)?'step':'desc';
+    if(m==='ing'||(m==null&&isIng(l))){
+      if(/:$/.test(l)&&l.length<40){continue}
+      r.ing.push(l);
+      cur='ing';continue;
+    }
+    if(m==='step'||(m==null&&r.ing.length)){
+      const fresh=NUMSTEP.test(l);const body=l.replace(NUMSTEP,'').trim();if(!body)continue;
+      const last=r.steps.length-1;
+      if(!fresh&&last>=0&&cur==='step'&&!/[.!?]["”')]?$/.test(r.steps[last]))r.steps[last]+=' '+body;
+      else if(!fresh&&last>=0&&cur==='step'&&r.numbered)r.steps[last]+=' '+body;
+      else{r.steps.push(body);if(fresh)r.numbered=true}
+      cur='step';continue;
+    }
+  }
+  if(!r.title)r.title='Pasted recipe';
+  return r;
+}
+function pasteRecipe(){
+  sheet('Paste a recipe','<p class="note">Paste a recipe copied from a website, or from a cookbook page using Live Text: in the Camera app, tap the Live Text button, select the text and tap Copy. Martha sorts it into ingredients and steps, and you can fix anything before saving.</p><label for="pr-t">Recipe text</label><textarea id="pr-t" style="min-height:240px" placeholder="Paste the whole recipe here"></textarea><label for="pr-u">Where it came from (optional)</label><input id="pr-u" placeholder="Website or book name"><div class="btns"><button class="btn pri" id="pr-go">Sort it out</button></div><p class="note" id="pr-m"></p>',s=>{
+    s.querySelector('#pr-go').onclick=()=>{
+      const t=$('#pr-t').value;if(!t.trim()){$('#pr-t').focus();return}
+      const r=splitRecipe(t);
+      if(!r.ing.length&&!r.steps.length){s.querySelector('#pr-m').textContent='Couldn’t find ingredients or steps in that text. Try including the ingredient list.';return}
+      const lines=r.ing.map(parseLine).filter(Boolean);
+      const pre={title:r.title,servings:r.servings||4,prep:r.prep,cook:r.cook,tags:[],lines,steps:r.steps,src:$('#pr-u').value.trim()};
+      pre.orig={title:pre.title,lines,steps:pre.steps};
+      editRecipe(null,pre);
+      toast('Found '+lines.length+' ingredients and '+r.steps.length+' steps. Check them, then save.');
     };
   });
 }
