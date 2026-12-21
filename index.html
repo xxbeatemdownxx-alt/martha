@@ -65,6 +65,12 @@ h3{font-size:13px;font-weight:700;color:var(--mute);margin:18px 0 6px;letter-spa
 .card{background:var(--card);border-radius:16px;padding:14px 16px;margin:8px 0}
 .rc{display:block;width:100%;text-align:left;border:0;background:var(--card);border-radius:16px;padding:14px 16px;margin:8px 0}
 .rc b{font-size:17px;display:block}
+.rc.ph{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;padding:10px 14px 10px 10px}
+.rc img{width:84px;height:84px;object-fit:cover;border-radius:12px;background:var(--line);display:block}
+.hero{margin:0 -18px 10px;position:relative}
+.hero img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:var(--line)}
+.hero figcaption{font-size:12px;color:var(--mute);padding:4px 18px 0}
+.hero figcaption a{color:inherit}
 .rc span{color:var(--mute);font-size:14px}
 .bar{height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--ok)}
@@ -448,6 +454,14 @@ function closeSheet(){$('#sheetbg').classList.remove('open');$('#sheet').innerHT
 $('#sheetbg').addEventListener('click',e=>{if(e.target.id==='sheetbg')closeSheet()});
 const sheetOpen=()=>$('#sheetbg').classList.contains('open');
 
+/* ---------- meal photos ---------- */
+const PHOTOS={"pancakes":{"a":"Shisma","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Pancake_stack_4.jpg"},"scrambled-eggs":{"a":"Andy Li","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Scrambled_eggs_on_toast_-_Joe%27s_Cafe_2024-04-14.jpg"},"overnight-oats":{"a":"VirtualSteve","l":"CC BY-SA 2.5","u":"https://commons.wikimedia.org/wiki/File:Muesli.jpg"},"caesar-wraps":{"a":"Takeaway","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Smoked_chicken_and_avocado_wrap.jpg"},"tomato-soup":{"a":"Thriving Vegetarian","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Tomato_Basil_Bisque_-_12863421225.jpg"},"beef-chili":{"a":"Missvain","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Chili_-_Feburary_2023_-_Sarah_Stierch_03.jpg"},"lemon-chicken":{"a":"Biso","l":"CC BY 3.0","u":"https://commons.wikimedia.org/wiki/File:Roasted_chicken_and_potatoes.JPG"},"stir-fry":{"a":"Ginny","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Ginger_chicken_(3168342551).jpg"},"cookies":{"a":"Mshuang2","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Chocolate_chip_cookies_on_cutting_board.jpg"},"apple-crumble":{"a":"jeffreyw","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:01_Mmm..._Apple_Crisp_with_Whipped_Cream.jpg"},"french-toast":{"a":"Ocdp","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:French_toast_001.jpg"},"avocado-toast":{"a":"Jami430","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Avocado_toast_with_sesame_seeds.jpg"},"shakshuka":{"a":"Junbinhuang","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Shakshuka_Dish.jpg"},"breakfast-burritos":{"a":"Cajsa Lilliehook from Portland","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Bacon_Kale_Breakfast_Burrito_(8429773809).jpg"},"yogurt-parfait":{"a":"Another Believer","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Seattle_in_July_2024_-_08.jpg"},"chicken-noodle-soup":{"a":"Hoyabird8","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Chicken_Noodle_Soup.jpg"},"blt":{"a":"jeffreyw","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Mmm..._BLT_for_me!_(5487341380).jpg"},"greek-salad":{"a":"zone41 on Flickr","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Greek_Salad_Choriatiki.jpg"},"quesadillas":{"a":"Mike Peel","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:At_Long_Island_2023_267.jpg"},"fried-rice":{"a":"Kakei.R","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Eggs_and_Green_peppers_fried_rice_(9123923411).jpg"},"bolognese":{"a":"Chingon","l":"Public domain","u":"https://commons.wikimedia.org/wiki/File:Spaghetti_Bolognese.jpg"},"beef-tacos":{"a":"Larry Miller","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:001_Tacos_de_carnitas,_carne_asada_y_al_pastor.jpg"},"honey-garlic-salmon":{"a":"avlxyz","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Yellowtail_Kingfish_and_tofu_simmered_in_soy_sauce_-_%E5%B1%B1%E5%AE%B6_Yama-ya.jpg"},"chicken-curry":{"a":"stu_spivack","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Chicken_makhani.jpg"},"shepherds-pie":{"a":"Andy Li","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Shepherds_pie_-_The_Kew_Greenhouse_Cafe_2025-05-14.jpg"},"banana-bread":{"a":"Shisma","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Banana_bread_slices.jpg"},"brownies":{"a":"Phadke09","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Brownie_IMG_001.jpg"},"rice-pudding":{"a":"Juan Emilio Prades Bel","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Arroz_con_leche_espolvoreado_con_canela_molida.jpg"},"fajitas":{"a":"Elisa Arteaga from Caracas, Venezuela","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Flickr_elisart_324248450--Beef_and_chicken_fajitas.jpg"},"mushroom-pasta":{"a":"Sharon Chen","l":"CC BY 3.0","u":"https://commons.wikimedia.org/wiki/File:Creamy_Mushroom_Pasta.jpg"}};
+const photoOf=(id,r)=>r?.photo||(String(id).startsWith('r-starter-')&&PHOTOS[String(id).slice(10)]?'meals/'+String(id).slice(10)+'.jpg':'');
+const creditOf=id=>PHOTOS[String(id).slice(10)];
+function heroOf(id,r){
+  const ph=photoOf(id,r);if(!ph)return'';const c=r.photo?null:creditOf(id);
+  return'<figure class="hero"><img src="'+esc(ph)+'" alt="'+esc(r.title)+'">'+(c?'<figcaption>Photo: '+(c.u&&/^https:\/\//.test(c.u)?'<a href="'+esc(c.u)+'" target="_blank" rel="noopener">'+esc(c.a||'Wikimedia Commons')+'</a>':esc(c.a||'Wikimedia Commons'))+' · '+esc(c.l)+'</figcaption>':'')+'</figure>';
+}
 /* ---------- render ---------- */
 function render(){
   if(!loaded)return;
@@ -503,7 +517,7 @@ function vRecipes(){
   const sc=all.map(([id,r])=>[id,r,score(r)]);
   const ready=sc.filter(x=>x[2].miss===0&&x[2].req>0),near=sc.filter(x=>x[2].miss>0&&x[2].miss<=2),soon=sc.filter(x=>x[2].soon);
   const sort=a=>a.sort((x,y)=>y[2].pct-x[2].pct||(y[1].fav?1:0)-(x[1].fav?1:0)||(x[1].lastCooked||'').localeCompare(y[1].lastCooked||''));
-  const card=([id,r,s],why)=>'<button class="rc" data-rec="'+esc(id)+'"><b>'+(r.fav?'♥ ':'')+esc(r.title)+'</b><span>'+esc(why||(s.miss===0?'You have everything':'Missing '+s.miss+' of '+s.req))+(r.prep||r.cook?' · '+((+r.prep||0)+(+r.cook||0))+' min':'')+'</span><div class="bar"><i style="width:'+Math.round(s.pct*100)+'%"></i></div></button>';
+  const card=([id,r,s],why)=>{const ph=photoOf(id,r);return'<button class="rc'+(ph?' ph':'')+'" data-rec="'+esc(id)+'">'+(ph?'<img src="'+esc(ph)+'" alt="" loading="lazy"><div>':'')+'<b>'+(r.fav?'♥ ':'')+esc(r.title)+'</b><span>'+esc(why||(s.miss===0?'You have everything':'Missing '+s.miss+' of '+s.req))+(r.prep||r.cook?' · '+((+r.prep||0)+(+r.cook||0))+' min':'')+'</span><div class="bar"><i style="width:'+Math.round(s.pct*100)+'%"></i></div>'+(ph?'</div>':'')+'</button>'};
   if(ready.length||near.length||soon.length){
     h+='<h2>Cook now</h2>';
     if(soon.length)h+='<h3>Use it up</h3>'+sort(soon).slice(0,4).map(x=>card(x,'Uses something that expires soon')).join('');
@@ -625,7 +639,7 @@ function showRecipe(rid,sv){
   const r=S.recipes.get(rid);if(!r)return;sv=sv||r.servings||2;const f=sv/(r.servings||sv);
   const dot=l=>{const s=statusOf(l.ing);return isStaple(l.ing)?'<span class="dot" style="background:var(--line)" title="Staple"></span>':'<span class="dot d-'+(s==='none'?'out':s)+'" title="'+(s==='none'?'Missing':PILL[s][1])+'"></span>'};
   const notes=[...(r.notes||[])].sort((a,b)=>b.d.localeCompare(a.d));
-  sheet(r.title,'<p class="note">'+esc([r.prep?r.prep+' min prep':'',r.cook?r.cook+' min cook':'',(r.tags||[]).join(', '),r.src?'from '+r.src:''].filter(Boolean).join(' · '))+'</p>'+
+  sheet(r.title,heroOf(rid,r)+'<p class="note">'+esc([r.prep?r.prep+' min prep':'',r.cook?r.cook+' min cook':'',(r.tags||[]).join(', '),r.src?'from '+r.src:''].filter(Boolean).join(' · '))+'</p>'+
   '<div class="btns"><button class="btn pri" id="r-plan">Plan it</button><button class="btn" id="r-miss">Add missing to list</button><button class="btn" id="r-cook">Cooked it</button><button class="btn" id="r-fav">'+(r.fav?'♥ Favourite':'♡ Favourite')+'</button></div>'+
   '<div class="stepper"><button id="r-m" aria-label="Fewer servings">−</button><b>'+sv+' servings</b><button id="r-p" aria-label="More servings">+</button></div>'+
   '<h3>Ingredients</h3>'+(r.lines||[]).map(l=>'<div style="display:flex;gap:10px;align-items:center;padding:4px 0">'+dot(l)+'<span>'+esc(lineText({...l,amt:l.amt!=null?l.amt*f:null}))+'</span></div>').join('')+
