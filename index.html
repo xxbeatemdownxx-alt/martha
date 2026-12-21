@@ -104,7 +104,7 @@ ol.steps{padding-left:22px}ol.steps li{margin:6px 0}
 </header>
 <main id="view"><p class="empty"><span class="spin"></span> Loading…</p></main>
 <nav>
-  <button data-tab="recipes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Recipes</button>
+  <button data-tab="recipes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Meals</button>
   <button data-tab="kitchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 10h14M9 5v2M9 13v3"/></svg>Kitchen</button>
   <button class="mic" id="micbtn" aria-label="Ask Martha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/></svg></button>
   <button data-tab="grocery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>Grocery</button>
@@ -266,6 +266,51 @@ function findKitchen(name){
   return null;
 }
 
+/* ---------- starter meals (added once) ---------- */
+const STARTERS=[
+ {id:'pancakes',title:'Fluffy pancakes',tags:['breakfast','sweet'],servings:4,prep:10,cook:15,
+  ing:['200 g flour','2 tbsp sugar','2 tsp baking powder','½ tsp salt','300 ml milk','1 egg','2 tbsp butter, melted, plus extra for the pan','Maple syrup, to serve (optional)'],
+  steps:['Whisk the flour, sugar, baking powder and salt in a large bowl.','In a jug, whisk the milk, egg and melted butter.','Pour the wet ingredients into the dry ones and stir until just combined. A few lumps are fine.','Heat a non-stick pan over medium heat and brush with a little butter.','Pour in about 3 tbsp of batter per pancake. Cook until bubbles form on top, about 2 minutes, then flip and cook 1 to 2 minutes more.','Serve warm with maple syrup or fruit.']},
+ {id:'scrambled-eggs',title:'Veggie scrambled eggs on toast',tags:['breakfast','quick'],servings:2,prep:5,cook:8,
+  ing:['4 eggs','2 tbsp milk','1 tbsp butter','1 handful spinach','1 tomato, diced','2 slices bread','Salt','Black pepper'],
+  steps:['Whisk the eggs with the milk and a pinch of salt and pepper.','Melt the butter in a non-stick pan over medium-low heat. Add the tomato and spinach and cook for 1 minute until the spinach wilts.','Pour in the eggs and stir gently with a spatula until softly set, 2 to 3 minutes.','Toast the bread and pile the eggs on top.']},
+ {id:'overnight-oats',title:'Berry overnight oats',tags:['breakfast','make ahead'],servings:2,prep:5,cook:0,
+  ing:['100 g rolled oats','200 ml milk','100 g yogurt','1 tbsp honey','100 g blueberries','1 banana, sliced'],
+  steps:['Stir the oats, milk, yogurt and honey together in a bowl or two jars.','Cover and refrigerate overnight, or at least 4 hours.','In the morning, stir and top with the blueberries and banana.']},
+ {id:'caesar-wraps',title:'Chicken Caesar wraps',tags:['lunch','quick'],servings:2,prep:10,cook:0,
+  ing:['250 g cooked chicken breast, sliced|chicken breast','1 romaine lettuce, chopped|lettuce','30 g parmesan, grated','3 tbsp Caesar dressing','2 large tortillas','Black pepper'],
+  steps:['Toss the lettuce, chicken, parmesan and dressing in a bowl. Season with pepper.','Divide between the tortillas, fold in the sides and roll up tightly.','Cut in half and serve, or wrap in foil for a packed lunch.']},
+ {id:'tomato-soup',title:'Tomato basil soup',tags:['lunch','vegetarian'],servings:4,prep:10,cook:25,
+  ing:['1 tbsp olive oil','1 onion, chopped','2 cloves garlic, chopped','2 cans (400 g) chopped tomatoes|canned tomato','500 ml vegetable stock','1 tsp sugar','1 handful basil','3 tbsp cream (optional)','Salt','Black pepper'],
+  steps:['Heat the oil in a large pot over medium heat. Cook the onion for 5 minutes until soft, then add the garlic for 1 minute.','Add the tomatoes, stock and sugar. Simmer for 15 minutes.','Add most of the basil and blend until smooth.','Stir in the cream, season to taste, and serve topped with the rest of the basil.']},
+ {id:'beef-chili',title:'Easy beef chili',tags:['dinner','freezes well'],servings:6,prep:15,cook:60,
+  ing:['1 tbsp olive oil','1 onion, diced','2 cloves garlic, chopped','500 g ground beef','1 bell pepper, diced','2 tbsp chili powder','1 tsp cumin','2 cans (400 g) chopped tomatoes|canned tomato','2 cans (400 g) kidney beans, drained','Salt'],
+  steps:['Heat the oil in a large pot over medium heat. Cook the onion and pepper for 5 minutes, then add the garlic for 1 minute.','Add the beef and brown it, breaking it up as it cooks.','Stir in the chili powder and cumin for 1 minute.','Add the tomatoes and beans, bring to a simmer, and cook uncovered for 45 minutes, stirring now and then.','Season with salt and serve with rice, tortilla chips or sour cream.']},
+ {id:'lemon-chicken',title:'Sheet-pan lemon garlic chicken',tags:['dinner','one pan'],servings:4,prep:10,cook:40,
+  ing:['8 bone-in chicken thighs|chicken thigh','600 g baby potatoes, halved|potato','2 lemons, sliced','4 cloves garlic, lightly crushed','3 tbsp olive oil','1 tsp dried oregano|oregano','Salt','Black pepper'],
+  steps:['Heat the oven to 200°C.','Toss the chicken, potatoes, lemon slices and garlic with the oil, oregano, salt and pepper on a large tray.','Turn the chicken skin side up and roast for 40 minutes, until golden and cooked through.','Spoon the pan juices over everything before serving.']},
+ {id:'stir-fry',title:'Chicken and broccoli stir-fry',tags:['dinner','quick'],servings:4,prep:15,cook:15,
+  ing:['300 g rice','500 g chicken breast, sliced','1 broccoli, cut into florets','1 bell pepper, sliced','2 cloves garlic, chopped','1 tbsp ginger, grated','3 tbsp soy sauce','1 tbsp honey','1 tbsp vegetable oil'],
+  steps:['Cook the rice according to the packet.','Mix the soy sauce and honey in a small bowl.','Heat the oil in a large pan or wok over high heat. Stir-fry the chicken for 5 minutes until browned.','Add the broccoli and pepper and stir-fry for 4 minutes.','Add the garlic and ginger for 1 minute, then pour in the sauce and toss until glossy.','Serve over the rice.']},
+ {id:'cookies',title:'Chocolate chip cookies',tags:['dessert','baking'],servings:24,prep:15,cook:12,
+  ing:['125 g butter, softened','100 g brown sugar','75 g sugar','1 egg','1 tsp vanilla extract','225 g flour','½ tsp baking soda','½ tsp salt','150 g chocolate chips'],
+  steps:['Heat the oven to 180°C and line two trays with baking paper.','Beat the butter and both sugars until creamy, then beat in the egg and vanilla.','Stir in the flour, baking soda and salt, then the chocolate chips.','Roll into 24 balls and space them out on the trays.','Bake for 10 to 12 minutes, until golden at the edges but still soft in the middle. Cool on the tray for 5 minutes.']},
+ {id:'apple-crumble',title:'Apple crumble',tags:['dessert','baking'],servings:6,prep:20,cook:35,
+  ing:['5 apples, peeled and sliced','2 tbsp sugar','1 tsp cinnamon','150 g flour','100 g butter, cold and cubed','75 g brown sugar','50 g rolled oats','Cream or ice cream, to serve (optional)'],
+  steps:['Heat the oven to 190°C.','Toss the apples with the sugar and cinnamon and spread in a baking dish.','Rub the flour and butter together with your fingertips until it looks like breadcrumbs, then stir in the brown sugar and oats.','Scatter the crumble over the apples.','Bake for 35 minutes until golden and bubbling. Serve warm with cream or ice cream.']}
+];
+function seedStarters(){
+  try{if(localStorage.getItem('martha.starters.v1'))return}catch(_){return}
+  let n=0;
+  for(const m of STARTERS){
+    const id='r-starter-'+m.id;if(S.recipes.has(id))continue;
+    const lines=m.ing.map(t=>{const[a,b]=t.split('|');const l=parseLine(a);if(l&&b)l.ing=b;return l}).filter(Boolean);
+    S.recipes.set(id,{title:m.title,servings:m.servings,prep:m.prep,cook:m.cook,tags:m.tags,lines,steps:m.steps,original:false,starter:true,src:'Martha starter meals',notes:[],fav:false,created:Date.now(),updated:Date.now()});n++;
+  }
+  try{localStorage.setItem('martha.starters.v1','1')}catch(_){}
+  if(n)saveNow();
+}
+
 /* ---------- Claude helpers ---------- */
 const MODEL='claude-opus-5-5';
 const getKey=()=>{try{return localStorage.getItem('martha.apikey')||''}catch(_){return''}};
@@ -343,7 +388,7 @@ function render(){
   if(!loaded)return;
   document.querySelectorAll('nav [data-tab]').forEach(b=>b.dataset.tab===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   const low=[...S.kitchen.values()].filter(k=>k.status!=='in').length,gl=[...S.grocery.values()].filter(g=>!g.checked).length;
-  $('#ttl').textContent={kitchen:'Kitchen',grocery:'Grocery',recipes:'Recipes',plan:'Plan'}[tab];
+  $('#ttl').textContent={kitchen:'Kitchen',grocery:'Grocery',recipes:'Meals',plan:'Plan'}[tab];
   $('#sub').textContent=offline?'Not saving: this browser is blocking storage (turn off Private Browsing).':S.kitchen.size+' items on hand · '+low+' running low · '+gl+' on the list';
   const v=$('#view'),ae=document.activeElement,keep=ae&&v.contains(ae)&&ae.id?[ae.id,ae.selectionStart]:null;
   const vals={};v.querySelectorAll('input[id]').forEach(i=>{if(i.value)vals[i.id]=i.value});
@@ -375,7 +420,7 @@ function vGrocery(){
   const st=settings(),all=[...S.grocery.values()];
   let h='<form class="add" id="gadd"><input id="gname" list="known" placeholder="Add to the list" autocomplete="off" enterkeyhint="done"><button class="btn pri">Add</button></form>';
   h+='<datalist id="known">'+[...new Set(knownNames().split(', ').filter(Boolean))].map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist>';
-  if(!all.length)return h+'<div class="empty">The list is empty. Items you mark Low or Out, and ingredients for recipes you plan, show up here by themselves.</div><div class="btns"><button class="btn sm" id="scan">'+ICON.cam+' Scan a receipt</button></div>';
+  if(!all.length)return h+'<div class="empty">The list is empty. Items you mark Low or Out, and ingredients for meals you plan, show up here by themselves.</div><div class="btns"><button class="btn sm" id="scan">'+ICON.cam+' Scan a receipt</button></div>';
   const open=all.filter(g=>!g.checked),done=all.filter(g=>g.checked);
   const by={};for(const g of open)(by[g.aisle||'Other']||=[]).push(g);
   const order=[...st.aisles,...CATS.filter(c=>!st.aisles.includes(c))];
@@ -388,8 +433,8 @@ function vGrocery(){
 }
 function vRecipes(){
   const all=[...S.recipes.entries()];
-  let h='<div class="btns"><button class="btn pri" id="newrec">New recipe</button><button class="btn" id="pasterec">Paste a recipe</button><button class="btn" id="imprec">Import with Claude</button></div>';
-  if(!all.length)return h+'<div class="empty">Your binder is empty. Write a recipe, or import one by pasting its text or photographing a cookbook page.</div>';
+  let h='<div class="btns"><button class="btn pri" id="newrec">New meal</button><button class="btn" id="pasterec">Paste a meal</button><button class="btn" id="imprec">Import with Claude</button></div>';
+  if(!all.length)return h+'<div class="empty">No meals yet. Add one with New meal, or paste a recipe from a website or cookbook.</div>';
   const sc=all.map(([id,r])=>[id,r,score(r)]);
   const ready=sc.filter(x=>x[2].miss===0&&x[2].req>0),near=sc.filter(x=>x[2].miss>0&&x[2].miss<=2),soon=sc.filter(x=>x[2].soon);
   const sort=a=>a.sort((x,y)=>y[2].pct-x[2].pct||(y[1].fav?1:0)-(x[1].fav?1:0)||(x[1].lastCooked||'').localeCompare(y[1].lastCooked||''));
@@ -400,17 +445,17 @@ function vRecipes(){
     if(ready.length)h+='<h3>Ready now</h3>'+sort(ready).slice(0,6).map(x=>card(x)).join('');
     if(near.length)h+='<h3>Missing 1 to 2</h3>'+sort(near).slice(0,6).map(x=>card(x,'Need: '+recipeReq(x[1]).filter(l=>!['in','low'].includes(statusOf(l.ing))).map(l=>l.name).join(', '))).join('');
   }
-  const tags=[...new Set(all.flatMap(([,r])=>r.tags||[]))].sort();
-  h+='<h2>Binder</h2><input id="rsearch" placeholder="Search recipes" value="'+esc(rq)+'">';
-  h+='<div class="strip" style="margin-top:8px">'+['','fav','mine',...tags].map(t=>'<button data-rtag="'+esc(t)+'" class="'+(rtag===t?'p-low':'')+'" style="background:'+(rtag===t?'':'var(--card)')+'">'+esc(t===''?'All':t==='fav'?'Favourites':t==='mine'?'My recipes':t)+'</button>').join('')+'</div>';
+  const MT=['breakfast','lunch','dinner','dessert'],tags=[...new Set(all.flatMap(([,r])=>r.tags||[]))].sort((x,y)=>((MT.indexOf(x)+1||9)-(MT.indexOf(y)+1||9))||x.localeCompare(y));
+  h+='<h2>All meals</h2><input id="rsearch" placeholder="Search meals" value="'+esc(rq)+'">';
+  h+='<div class="strip" style="margin-top:8px">'+['','fav','mine',...tags].map(t=>'<button data-rtag="'+esc(t)+'" class="'+(rtag===t?'p-low':'')+'" style="background:'+(rtag===t?'':'var(--card)')+'">'+esc(t===''?'All':t==='fav'?'Favourites':t==='mine'?'My meals':t)+'</button>').join('')+'</div>';
   const list=sc.filter(([,r])=>(!rq||(r.title+' '+(r.lines||[]).map(l=>l.name).join(' ')).toLowerCase().includes(rq.toLowerCase()))&&(rtag===''||(rtag==='fav'?r.fav:rtag==='mine'?r.original:(r.tags||[]).includes(rtag)))).sort((a,b)=>a[1].title.localeCompare(b[1].title));
-  return h+(list.length?list.map(x=>card(x)).join(''):'<div class="empty">No recipes match.</div>');
+  return h+(list.length?list.map(x=>card(x)).join(''):'<div class="empty">No meals match.</div>');
 }
 function vPlan(){
-  const t=today();let h='<p class="note">Planning a recipe adds what you are missing to the grocery list. Removing it takes those items back off.</p>';
+  const t=today();let h='<p class="note">Planning a meal adds what you are missing to the grocery list. Removing it takes those items back off.</p>';
   for(let i=0;i<7;i++){
     const d=addDays(t,i),es=[...S.plan.entries()].filter(([,p])=>p.date===d);
-    h+='<div class="day"><h4>'+(i===0?'Today':i===1?'Tomorrow':dayName(d))+' <span>'+esc(dayLong(d))+'</span></h4>'+es.map(([pid,p])=>'<div class="row" style="border:0;padding:4px 0"><button class="nm" data-rec="'+esc(p.rid)+'">'+esc(S.recipes.get(p.rid)?.title||p.title)+'<small>'+esc(p.servings+' servings'+(p.status!=='planned'?' · '+p.status:''))+'</small></button>'+(p.status==='planned'?'<button class="btn sm" data-cooked="'+esc(pid)+'">Cooked</button>':'')+'<button class="btn sm" data-pmenu="'+esc(pid)+'">Change</button></div>').join('')+'<button class="btn sm" data-addday="'+d+'" style="margin-top:4px">+ Add a recipe</button></div>';
+    h+='<div class="day"><h4>'+(i===0?'Today':i===1?'Tomorrow':dayName(d))+' <span>'+esc(dayLong(d))+'</span></h4>'+es.map(([pid,p])=>'<div class="row" style="border:0;padding:4px 0"><button class="nm" data-rec="'+esc(p.rid)+'">'+esc(S.recipes.get(p.rid)?.title||p.title)+'<small>'+esc(p.servings+' servings'+(p.status!=='planned'?' · '+p.status:''))+'</small></button>'+(p.status==='planned'?'<button class="btn sm" data-cooked="'+esc(pid)+'">Cooked</button>':'')+'<button class="btn sm" data-pmenu="'+esc(pid)+'">Change</button></div>').join('')+'<button class="btn sm" data-addday="'+d+'" style="margin-top:4px">+ Add a meal</button></div>';
   }
   const later=[...S.plan.entries()].filter(([,p])=>p.date>addDays(t,6));
   if(later.length)h+='<h3>Later</h3>'+later.map(([pid,p])=>'<div class="row"><button class="nm" data-rec="'+esc(p.rid)+'">'+esc(p.title)+'<small>'+esc(dayLong(p.date))+'</small></button><button class="btn sm" data-pmenu="'+esc(pid)+'">Change</button></div>').join('');
@@ -547,13 +592,13 @@ function planWhen(rid,sv){
 }
 function pickRecipe(date){
   const all=[...S.recipes.entries()].sort((a,b)=>a[1].title.localeCompare(b[1].title));
-  sheet('Cook on '+dayLong(date),all.length?all.map(([id,r])=>{const s=score(r);return'<button class="rc" data-pick="'+esc(id)+'"><b>'+esc(r.title)+'</b><span>'+(s.miss?'Missing '+s.miss:'You have everything')+'</span></button>'}).join(''):'<p class="empty">Add recipes in the Recipes tab first.</p>',s=>{
+  sheet('Cook on '+dayLong(date),all.length?all.map(([id,r])=>{const s=score(r);return'<button class="rc" data-pick="'+esc(id)+'"><b>'+esc(r.title)+'</b><span>'+(s.miss?'Missing '+s.miss:'You have everything')+'</span></button>'}).join(''):'<p class="empty">Add meals in the Meals tab first.</p>',s=>{
     s.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b){act('Planned',()=>planRecipe(b.dataset.pick,date));closeSheet()}});
   });
 }
 function planMenu(pid){
   const p=S.plan.get(pid);if(!p)return;
-  sheet(p.title,'<label for="pm-d">Move to</label><input type="date" id="pm-d" value="'+esc(p.date)+'"><label for="pm-s">Servings</label><input type="number" id="pm-s" min="1" value="'+esc(p.servings)+'"><div class="btns"><button class="btn pri" id="pm-save">Save</button><button class="btn" id="pm-skip">Skip it</button><button class="btn" id="pm-del" style="color:var(--bad)">Remove</button></div><p class="note">Skipping or removing takes this recipe’s items off the grocery list unless another recipe needs them.</p>',s=>{
+  sheet(p.title,'<label for="pm-d">Move to</label><input type="date" id="pm-d" value="'+esc(p.date)+'"><label for="pm-s">Servings</label><input type="number" id="pm-s" min="1" value="'+esc(p.servings)+'"><div class="btns"><button class="btn pri" id="pm-save">Save</button><button class="btn" id="pm-skip">Skip it</button><button class="btn" id="pm-del" style="color:var(--bad)">Remove</button></div><p class="note">Skipping or removing takes this meal’s items off the grocery list unless another meal needs them.</p>',s=>{
     s.querySelector('#pm-save').onclick=()=>{const d=$('#pm-d').value||p.date,sv=+$('#pm-s').value||p.servings;
       act('Updated plan',async()=>{await put('plan',pid,{...p,date:d,servings:sv});
         for(const g of[...S.grocery.values()])if((g.tags||[]).some(t=>t.p===pid))await put('grocery','g-'+slug(g.ing),{...g,tags:g.tags.map(t=>t.p===pid?{...t,l:p.title+' ('+dayName(d)+')'}:t)})});closeSheet()};
@@ -577,7 +622,7 @@ function cooked(rid,pid){
 }
 function editRecipe(rid,pre){
   const r=pre||S.recipes.get(rid)||{title:'',servings:4,prep:'',cook:'',lines:[],steps:[],tags:[]};
-  sheet(rid?'Edit recipe':'New recipe','<label for="x-t">Title</label><input id="x-t" value="'+esc(r.title)+'"><div class="two"><div><label for="x-s">Servings</label><input id="x-s" type="number" min="1" value="'+esc(r.servings)+'"></div><div><label for="x-g">Tags</label><input id="x-g" value="'+esc((r.tags||[]).join(', '))+'" placeholder="dinner, quick"></div></div><div class="two"><div><label for="x-p">Prep (min)</label><input id="x-p" type="number" value="'+esc(r.prep)+'"></div><div><label for="x-c">Cook (min)</label><input id="x-c" type="number" value="'+esc(r.cook)+'"></div></div><label for="x-i">Ingredients, one per line</label><textarea id="x-i" style="min-height:180px" placeholder="2 tbsp olive oil&#10;1 onion, diced&#10;500 g ground beef">'+esc((r.lines||[]).map(lineText).join('\n'))+'</textarea><label for="x-st">Steps, one per line</label><textarea id="x-st" style="min-height:180px">'+esc((r.steps||[]).join('\n'))+'</textarea><div class="btns"><button class="btn pri" id="x-save">Save recipe</button>'+(rid&&r.orig?'<button class="btn" id="x-rev">Revert to imported</button>':'')+'</div>',s=>{
+  sheet(rid?'Edit meal':'New meal','<label for="x-t">Title</label><input id="x-t" value="'+esc(r.title)+'"><div class="two"><div><label for="x-s">Servings</label><input id="x-s" type="number" min="1" value="'+esc(r.servings)+'"></div><div><label for="x-g">Tags</label><input id="x-g" value="'+esc((r.tags||[]).join(', '))+'" placeholder="dinner, quick"></div></div><div class="two"><div><label for="x-p">Prep (min)</label><input id="x-p" type="number" value="'+esc(r.prep)+'"></div><div><label for="x-c">Cook (min)</label><input id="x-c" type="number" value="'+esc(r.cook)+'"></div></div><label for="x-i">Ingredients, one per line</label><textarea id="x-i" style="min-height:180px" placeholder="2 tbsp olive oil&#10;1 onion, diced&#10;500 g ground beef">'+esc((r.lines||[]).map(lineText).join('\n'))+'</textarea><label for="x-st">Steps, one per line</label><textarea id="x-st" style="min-height:180px">'+esc((r.steps||[]).join('\n'))+'</textarea><div class="btns"><button class="btn pri" id="x-save">Save meal</button>'+(rid&&r.orig?'<button class="btn" id="x-rev">Revert to imported</button>':'')+'</div>',s=>{
     s.querySelector('#x-rev')?.addEventListener('click',()=>{editRecipe(rid,{...r,...r.orig})});
     s.querySelector('#x-save').onclick=()=>{
       const title=$('#x-t').value.trim();if(!title){$('#x-t').focus();return}
@@ -638,11 +683,11 @@ function splitRecipe(text){
       cur='step';continue;
     }
   }
-  if(!r.title)r.title='Pasted recipe';
+  if(!r.title)r.title='Pasted meal';
   return r;
 }
 function pasteRecipe(){
-  sheet('Paste a recipe','<p class="note">Paste a recipe copied from a website, or from a cookbook page using Live Text: in the Camera app, tap the Live Text button, select the text and tap Copy. Martha sorts it into ingredients and steps, and you can fix anything before saving.</p><label for="pr-t">Recipe text</label><textarea id="pr-t" style="min-height:240px" placeholder="Paste the whole recipe here"></textarea><label for="pr-u">Where it came from (optional)</label><input id="pr-u" placeholder="Website or book name"><div class="btns"><button class="btn pri" id="pr-go">Sort it out</button></div><p class="note" id="pr-m"></p>',s=>{
+  sheet('Paste a meal','<p class="note">Paste a recipe copied from a website, or from a cookbook page using Live Text: in the Camera app, tap the Live Text button, select the text and tap Copy. Martha sorts it into ingredients and steps, and you can fix anything before saving.</p><label for="pr-t">Recipe text</label><textarea id="pr-t" style="min-height:240px" placeholder="Paste the whole recipe here"></textarea><label for="pr-u">Where it came from (optional)</label><input id="pr-u" placeholder="Website or book name"><div class="btns"><button class="btn pri" id="pr-go">Sort it out</button></div><p class="note" id="pr-m"></p>',s=>{
     s.querySelector('#pr-go').onclick=()=>{
       const t=$('#pr-t').value;if(!t.trim()){$('#pr-t').focus();return}
       const r=splitRecipe(t);
@@ -656,8 +701,8 @@ function pasteRecipe(){
   });
 }
 function importRecipe(){
-  if(!sample)return sheet('Import a recipe','<div class="warnbox">'+esc(aiErr({code:'no_key'}))+' You can still write recipes with New recipe.</div>');
-  sheet('Import a recipe','<p class="note">Copy the recipe text from a website and paste it here, or photograph a cookbook page.</p><label for="im-t">Recipe text</label><textarea id="im-t" style="min-height:200px" placeholder="Paste the whole recipe: title, ingredients and steps"></textarea><label for="im-u">Where it came from (optional)</label><input id="im-u" placeholder="Website or book name"><div class="btns"><button class="btn pri" id="im-go">Import text</button>'+(canImg?'<button class="btn" id="im-ph">'+ICON.cam+' Photo of a page</button>':'')+'</div><div id="im-st"></div>',s=>{
+  if(!sample)return sheet('Import a meal','<div class="warnbox">'+esc(aiErr({code:'no_key'}))+' You can still write meals with New meal.</div>');
+  sheet('Import a meal','<p class="note">Copy the recipe text from a website and paste it here, or photograph a cookbook page.</p><label for="im-t">Recipe text</label><textarea id="im-t" style="min-height:200px" placeholder="Paste the whole recipe: title, ingredients and steps"></textarea><label for="im-u">Where it came from (optional)</label><input id="im-u" placeholder="Website or book name"><div class="btns"><button class="btn pri" id="im-go">Import text</button>'+(canImg?'<button class="btn" id="im-ph">'+ICON.cam+' Photo of a page</button>':'')+'</div><div id="im-st"></div>',s=>{
     const run=async(text,img)=>{
       s.querySelector('#im-st').innerHTML='<p><span class="spin"></span> Reading the recipe…</p>';
       try{
@@ -680,7 +725,7 @@ function context(){
   const g=[...S.grocery.values()].filter(g=>!g.checked).map(g=>g.name).join(', ');
   const r=[...S.recipes.values()].map(r=>r.title).join('; ');
   const p=[...S.plan.values()].filter(p=>p.date>=today()&&p.status==='planned').map(p=>p.date+': '+p.title).join('; ');
-  return 'Today is '+today()+' ('+dayName(today())+').\nKitchen: '+(k||'empty')+'\nGrocery list: '+(g||'empty')+'\nRecipes: '+(r||'none')+'\nPlanned: '+(p||'nothing');
+  return 'Today is '+today()+' ('+dayName(today())+').\nKitchen: '+(k||'empty')+'\nGrocery list: '+(g||'empty')+'\nSaved meals (recipes): '+(r||'none')+'\nPlanned: '+(p||'nothing');
 }
 const SYS='You are Martha, a friendly kitchen helper inside a household kitchen app. Use the tools to carry out what the person asks: change the kitchen inventory, the grocery list, the meal plan or recipe notes. One sentence may need several tool calls (e.g. "we are out of ketchup, add it to the list" = mark_item_status out, which already adds it to the list). If a request is ambiguous (e.g. "add sauce"), ask one short question instead of guessing. Dates must be YYYY-MM-DD; work them out from today. After acting, reply in one or two short plain sentences saying what you did, with no markdown. Answer questions about the kitchen, list or recipes from the context in the first message.';
 const done=[];
@@ -750,8 +795,8 @@ $('#gear').onclick=()=>{
   const st=settings();let order=[...st.aisles,...CATS.filter(c=>!st.aisles.includes(c))];
   const draw=s=>s.querySelector('#a-list').innerHTML=order.map((a,i)=>'<div class="row"><span class="nm">'+esc(a)+'</span><button class="btn sm" data-up="'+i+'" aria-label="Move '+esc(a)+' up"'+(i?'':' disabled')+'>↑</button><button class="btn sm" data-dn="'+i+'" aria-label="Move '+esc(a)+' down"'+(i<order.length-1?'':' disabled')+'>↓</button></div>').join('');
   const k=getKey();
-  sheet('Settings','<h3>Claude API key</h3><p class="note">Needed only for receipt scanning, recipe import and Ask Martha. Create one at console.anthropic.com (API keys) and add a few dollars of credit. It is stored only on this phone and sent only to Anthropic.</p><input id="st-k" type="password" autocomplete="off" placeholder="sk-ant-…" value="'+esc(k)+'"><div class="btns"><button class="btn pri" id="st-ks">Save key</button><button class="btn" id="st-kt">Test key</button>'+(k?'<button class="btn" id="st-kd" style="color:var(--bad)">Remove key</button>':'')+'</div><p class="note" id="st-km">'+(k?'A key is saved.':'No key saved yet.')+'</p>'+
-  '<h3>Aisle order</h3><p class="note">Match the order you walk through your store.</p><div id="a-list"></div><h3>Staples</h3><p class="note">Always assumed on hand when suggesting recipes. Separate with commas.</p><input id="st-s" value="'+esc(st.staples.join(', '))+'"><div class="btns"><button class="btn pri" id="st-save">Save aisles and staples</button></div>'+
+  sheet('Settings','<h3>Claude API key</h3><p class="note">Needed only for receipt scanning, meal import and Ask Martha. Create one at console.anthropic.com (API keys) and add a few dollars of credit. It is stored only on this phone and sent only to Anthropic.</p><input id="st-k" type="password" autocomplete="off" placeholder="sk-ant-…" value="'+esc(k)+'"><div class="btns"><button class="btn pri" id="st-ks">Save key</button><button class="btn" id="st-kt">Test key</button>'+(k?'<button class="btn" id="st-kd" style="color:var(--bad)">Remove key</button>':'')+'</div><p class="note" id="st-km">'+(k?'A key is saved.':'No key saved yet.')+'</p>'+
+  '<h3>Aisle order</h3><p class="note">Match the order you walk through your store.</p><div id="a-list"></div><h3>Staples</h3><p class="note">Always assumed on hand when suggesting meals. Separate with commas.</p><input id="st-s" value="'+esc(st.staples.join(', '))+'"><div class="btns"><button class="btn pri" id="st-save">Save aisles and staples</button></div>'+
   '<h3>Backup</h3><p class="note">Everything is saved only on this phone, in Safari. Save a backup now and then (to Files or iCloud Drive) so you can restore it if Safari’s data is cleared or you get a new phone.</p><div class="btns"><button class="btn" id="bk-save">Save backup file</button><button class="btn" id="bk-load">Restore from backup</button><input type="file" id="bk-file" accept=".json,application/json" hidden></div><p class="note" id="bk-m"></p>',s=>{
     draw(s);
     s.querySelector('#a-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+(b.dataset.up??b.dataset.dn),j=b.dataset.up!=null?i-1:i+1;[order[i],order[j]]=[order[j],order[i]];draw(s)});
@@ -777,7 +822,7 @@ $('#gear').onclick=()=>{
       const f=bf.files[0];bf.value='';if(!f)return;
       try{const o=JSON.parse(await f.text());if(o?.app!=='martha'||!o.data)throw 0;
         const n=Object.keys(o.data.kitchen||{}).length,r=Object.keys(o.data.recipes||{}).length;
-        const m=s.querySelector('#bk-m');m.innerHTML='This backup has '+n+' kitchen items and '+r+' recipes and will replace everything here. <button class="btn sm" id="bk-yes" style="background:var(--bad);color:#fff">Replace</button>';
+        const m=s.querySelector('#bk-m');m.innerHTML='This backup has '+n+' kitchen items and '+r+' meals and will replace everything here. <button class="btn sm" id="bk-yes" style="background:var(--bad);color:#fff">Replace</button>';
         m.querySelector('#bk-yes').onclick=()=>{loadAll(o.data);saveNow();render();closeSheet();toast('Backup restored')};
       }catch(_){s.querySelector('#bk-m').textContent='That file is not a Martha backup.'}
     };
@@ -787,6 +832,7 @@ $('#gear').onclick=()=>{
 /* ---------- boot ---------- */
 try{const t=localStorage.getItem('martha.tab');if(['kitchen','grocery','recipes','plan'].includes(t))tab=t}catch(_){}
 try{loadAll(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(_){loadAll({});offline=true}
+if(!offline)seedStarters();
 refreshAI();loaded=true;render();
 navigator.storage?.persist?.().catch(()=>{});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
