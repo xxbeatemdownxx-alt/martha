@@ -299,15 +299,80 @@ const STARTERS=[
   ing:['5 apples, peeled and sliced','2 tbsp sugar','1 tsp cinnamon','150 g flour','100 g butter, cold and cubed','75 g brown sugar','50 g rolled oats','Cream or ice cream, to serve (optional)'],
   steps:['Heat the oven to 190°C.','Toss the apples with the sugar and cinnamon and spread in a baking dish.','Rub the flour and butter together with your fingertips until it looks like breadcrumbs, then stir in the brown sugar and oats.','Scatter the crumble over the apples.','Bake for 35 minutes until golden and bubbling. Serve warm with cream or ice cream.']}
 ];
+const STARTERS2=[
+ {id:'french-toast',title:'Cinnamon French toast',tags:['breakfast','sweet'],servings:2,prep:5,cook:10,
+  ing:['3 eggs','100 ml milk','1 tsp cinnamon','1 tsp vanilla extract','4 slices thick bread|bread','1 tbsp butter','Maple syrup, to serve (optional)','Berries, to serve (optional)|berry'],
+  steps:['Whisk the eggs, milk, cinnamon and vanilla in a shallow dish.','Melt half the butter in a large pan over medium heat.','Dip each slice of bread in the egg mix for a few seconds on each side.','Fry for 2 to 3 minutes per side until golden, adding more butter as needed.','Serve with maple syrup and berries.']},
+ {id:'avocado-toast',title:'Avocado toast with fried egg',tags:['breakfast','quick'],servings:2,prep:5,cook:5,
+  ing:['2 ripe avocados|avocado','½ lemon','4 slices sourdough bread|bread','2 eggs','1 tbsp olive oil','Chili flakes (optional)','Salt','Black pepper'],
+  steps:['Toast the bread.','Mash the avocado with a squeeze of lemon, salt and pepper.','Heat the oil in a pan and fry the eggs to your liking.','Spread the avocado on the toast, top with the eggs and a pinch of chili flakes.']},
+ {id:'shakshuka',title:'Shakshuka',tags:['breakfast','vegetarian','one pan'],servings:3,prep:10,cook:25,
+  ing:['2 tbsp olive oil','1 onion, diced','1 bell pepper, diced','2 cloves garlic, chopped','1 tsp cumin','1 tsp paprika','2 cans (400 g) chopped tomatoes|canned tomato','6 eggs','1 handful parsley, chopped','Bread, to serve (optional)','Salt'],
+  steps:['Heat the oil in a large deep pan over medium heat. Cook the onion and pepper for 6 minutes until soft.','Add the garlic, cumin and paprika and cook for 1 minute.','Add the tomatoes and a pinch of salt and simmer for 10 minutes until thickened.','Make 6 hollows in the sauce and crack an egg into each. Cover and cook for 6 to 8 minutes until the whites are set.','Scatter with parsley and serve with bread.']},
+ {id:'breakfast-burritos',title:'Breakfast burritos',tags:['breakfast','make ahead'],servings:4,prep:10,cook:15,
+  ing:['200 g sausage, casings removed|sausage','6 eggs','4 large tortillas','100 g cheddar, grated','1 tbsp butter','Salsa, to serve (optional)','Salt','Black pepper'],
+  steps:['Brown the sausage in a pan over medium heat, breaking it up, about 6 minutes. Move to a plate.','Whisk the eggs with salt and pepper. Melt the butter in the pan and scramble the eggs gently until just set.','Warm the tortillas, then fill each with eggs, sausage and cheese.','Fold in the sides and roll up. Serve with salsa.','To freeze: wrap each in foil, freeze, and reheat in the oven at 180°C for 20 minutes.']},
+ {id:'yogurt-parfait',title:'Greek yogurt parfait',tags:['breakfast','quick','no cook'],servings:2,prep:5,cook:0,
+  ing:['400 g Greek yogurt|yogurt','100 g granola','200 g strawberries, sliced','2 tbsp honey'],
+  steps:['Spoon half the yogurt into two glasses or jars.','Add a layer of strawberries and granola.','Repeat the layers and drizzle with honey.']},
+ {id:'chicken-noodle-soup',title:'Chicken noodle soup',tags:['lunch','freezes well'],servings:6,prep:15,cook:30,
+  ing:['1 tbsp olive oil','1 onion, diced','2 carrots, sliced','2 celery sticks, sliced|celery','2 cloves garlic, chopped','1.5 l chicken stock','400 g chicken breast','100 g egg noodles|noodle','1 handful parsley, chopped','Salt','Black pepper'],
+  steps:['Heat the oil in a large pot. Cook the onion, carrots and celery for 8 minutes until soft, then add the garlic for 1 minute.','Add the stock and the whole chicken breasts. Simmer gently for 15 minutes until the chicken is cooked.','Lift out the chicken, shred it with two forks, and return it to the pot.','Add the noodles and cook for 5 minutes, or as the packet says.','Season, stir in the parsley and serve.']},
+ {id:'blt',title:'BLT sandwiches',tags:['lunch','quick'],servings:4,prep:5,cook:10,
+  ing:['8 slices bacon','8 slices bread','1 lettuce|lettuce','2 tomatoes, sliced','4 tbsp mayonnaise'],
+  steps:['Cook the bacon in a pan or under the grill until crisp. Drain on paper towel.','Toast the bread and spread with mayonnaise.','Layer lettuce, tomato and bacon on four slices and top with the rest.','Cut in half and serve.']},
+ {id:'greek-salad',title:'Chickpea Greek salad',tags:['lunch','vegetarian','no cook'],servings:4,prep:15,cook:0,
+  ing:['1 cucumber, diced','250 g cherry tomatoes, halved|tomato','½ red onion, thinly sliced|onion','1 can (400 g) chickpeas, drained|chickpea','100 g feta, crumbled','50 g olives|olive','3 tbsp olive oil','1 tbsp red wine vinegar|vinegar','1 tsp dried oregano|oregano','Salt','Black pepper'],
+  steps:['Put the cucumber, tomatoes, onion, chickpeas and olives in a large bowl.','Whisk the oil, vinegar, oregano, salt and pepper and pour over.','Toss, top with the feta, and serve. It keeps for 2 days in the fridge.']},
+ {id:'quesadillas',title:'Black bean quesadillas',tags:['lunch','vegetarian','quick'],servings:4,prep:10,cook:12,
+  ing:['4 large tortillas','1 can (400 g) black beans, drained|black bean','150 g cheddar, grated','1 bell pepper, diced','1 tsp cumin','Salsa, to serve (optional)','Sour cream, to serve (optional)'],
+  steps:['Mash the beans lightly with the cumin.','Spread the beans over half of each tortilla, then add the pepper and cheese. Fold over.','Cook in a dry pan over medium heat for 2 to 3 minutes per side, until crisp and the cheese melts.','Cut into wedges and serve with salsa and sour cream.']},
+ {id:'fried-rice',title:'Egg fried rice',tags:['lunch','quick'],servings:3,prep:10,cook:10,
+  ing:['500 g cooked rice, ideally a day old|rice','3 eggs','100 g frozen peas|pea','1 carrot, diced','3 green onions, sliced','3 tbsp soy sauce','1 tbsp sesame oil','1 tbsp vegetable oil'],
+  steps:['Heat the vegetable oil in a large pan or wok over high heat. Stir-fry the carrot for 2 minutes.','Push to the side, add the eggs and scramble until just set.','Add the rice and peas and stir-fry for 4 minutes, breaking up any clumps.','Add the soy sauce, sesame oil and green onions and toss well.']},
+ {id:'bolognese',title:'Spaghetti bolognese',tags:['dinner','freezes well'],servings:4,prep:15,cook:45,
+  ing:['1 tbsp olive oil','1 onion, diced','1 carrot, diced','1 celery stick, diced|celery','2 cloves garlic, chopped','500 g ground beef','2 tbsp tomato paste','2 cans (400 g) chopped tomatoes|canned tomato','1 tsp dried oregano|oregano','400 g spaghetti','Parmesan, to serve (optional)','Salt','Black pepper'],
+  steps:['Heat the oil in a large pan. Cook the onion, carrot and celery for 8 minutes until soft, then add the garlic for 1 minute.','Add the beef and brown it, breaking it up.','Stir in the tomato paste, then the tomatoes and oregano. Simmer gently for 30 minutes, stirring now and then.','Cook the spaghetti in salted water as the packet says.','Season the sauce and serve over the spaghetti with parmesan.']},
+ {id:'beef-tacos',title:'Beef tacos',tags:['dinner','quick'],servings:4,prep:10,cook:15,
+  ing:['500 g ground beef','1 packet taco seasoning','8 small tortillas','1 lettuce, shredded|lettuce','2 tomatoes, diced','100 g cheddar, grated','Sour cream, to serve (optional)'],
+  steps:['Brown the beef in a pan over medium-high heat, breaking it up.','Stir in the taco seasoning and the amount of water the packet says. Simmer for 5 minutes.','Warm the tortillas in a dry pan or the microwave.','Fill with beef, lettuce, tomato and cheese, and add sour cream if you like.']},
+ {id:'honey-garlic-salmon',title:'Honey garlic salmon with green beans',tags:['dinner','one pan','quick'],servings:4,prep:10,cook:15,
+  ing:['4 salmon fillets|salmon','300 g green beans, trimmed|green bean','3 tbsp honey','3 tbsp soy sauce','3 cloves garlic, chopped','1 tbsp olive oil','1 lemon'],
+  steps:['Heat the oven to 200°C and line a tray with baking paper.','Mix the honey, soy sauce, garlic and a squeeze of lemon.','Toss the green beans with the oil and spread on the tray. Put the salmon on top and spoon over the sauce.','Bake for 12 to 15 minutes until the salmon flakes easily.','Serve with lemon wedges and rice if you like.']},
+ {id:'chicken-curry',title:'Easy chicken curry',tags:['dinner','freezes well'],servings:4,prep:15,cook:30,
+  ing:['1 tbsp vegetable oil','1 onion, diced','3 cloves garlic, chopped','1 tbsp ginger, grated','600 g boneless chicken thighs, cut into pieces|chicken thigh','3 tbsp curry powder','1 can (400 g) chopped tomatoes|canned tomato','1 can (400 ml) coconut milk|coconut milk','300 g rice','1 handful cilantro (optional)','Salt'],
+  steps:['Heat the oil in a large pan. Cook the onion for 6 minutes, then add the garlic and ginger for 1 minute.','Add the chicken and curry powder and stir for 3 minutes.','Add the tomatoes and coconut milk. Simmer for 20 minutes until the chicken is cooked and the sauce thickens.','Meanwhile, cook the rice.','Season with salt, scatter with cilantro and serve over the rice.']},
+ {id:'mushroom-pasta',title:'Creamy garlic mushroom pasta',tags:['dinner','vegetarian','quick'],servings:4,prep:10,cook:15,
+  ing:['400 g pasta','2 tbsp butter','300 g mushrooms, sliced','3 cloves garlic, chopped','200 ml cream','50 g parmesan, grated','2 handfuls spinach (optional)','Salt','Black pepper'],
+  steps:['Cook the pasta in salted water. Keep a cup of the cooking water before draining.','Melt the butter in a large pan over medium-high heat and cook the mushrooms for 6 minutes until golden.','Add the garlic for 1 minute, then the cream and parmesan. Simmer for 2 minutes.','Stir in the spinach until wilted, then toss with the pasta, loosening with a splash of the pasta water.','Season and serve.']},
+ {id:'shepherds-pie',title:'Shepherd’s pie',tags:['dinner','freezes well'],servings:6,prep:25,cook:45,
+  ing:['1 kg potatoes, peeled and chopped|potato','50 g butter','100 ml milk','1 tbsp olive oil','1 onion, diced','2 carrots, diced','500 g ground lamb, or ground beef','2 tbsp tomato paste','1 tbsp Worcestershire sauce','300 ml beef stock','150 g frozen peas|pea','Salt','Black pepper'],
+  steps:['Boil the potatoes for 15 minutes until tender. Drain and mash with the butter, milk, salt and pepper.','Heat the oven to 200°C.','Heat the oil in a large pan. Cook the onion and carrots for 8 minutes, then add the meat and brown it.','Stir in the tomato paste, Worcestershire sauce and stock. Simmer for 10 minutes, then stir in the peas.','Spoon into a baking dish, spread the mash on top and rough it up with a fork.','Bake for 25 minutes until golden on top.']},
+ {id:'fajitas',title:'Chicken fajitas',tags:['dinner','quick'],servings:4,prep:15,cook:15,
+  ing:['500 g chicken breast, sliced','2 bell peppers, sliced','1 onion, sliced','2 tbsp olive oil','2 tsp chili powder','1 tsp cumin','1 tsp paprika','1 lime','8 small tortillas','Sour cream, to serve (optional)'],
+  steps:['Toss the chicken with half the oil, the spices and a squeeze of lime.','Heat the rest of the oil in a large pan over high heat. Cook the peppers and onion for 5 minutes, then move them to a plate.','Cook the chicken for 6 to 7 minutes until cooked through, then return the vegetables.','Warm the tortillas and fill with the chicken and vegetables. Serve with lime wedges and sour cream.']},
+ {id:'banana-bread',title:'Banana bread',tags:['dessert','baking'],servings:10,prep:15,cook:55,
+  ing:['3 ripe bananas, mashed|banana','75 g butter, melted','150 g brown sugar','1 egg','1 tsp vanilla extract','1 tsp baking soda','1 pinch salt','190 g flour'],
+  steps:['Heat the oven to 175°C and line a loaf tin with baking paper.','Mix the bananas and melted butter in a bowl.','Stir in the sugar, egg and vanilla, then the baking soda and salt.','Fold in the flour until just combined.','Pour into the tin and bake for 50 to 60 minutes, until a skewer comes out clean. Cool before slicing.']},
+ {id:'brownies',title:'Fudgy brownies',tags:['dessert','baking'],servings:16,prep:15,cook:25,
+  ing:['150 g dark chocolate, chopped','150 g butter','250 g sugar','3 eggs','1 tsp vanilla extract','75 g flour','30 g cocoa powder','1 pinch salt'],
+  steps:['Heat the oven to 180°C and line a 20 cm square tin with baking paper.','Melt the chocolate and butter together over low heat or in the microwave, then let it cool slightly.','Whisk in the sugar, then the eggs one at a time, then the vanilla.','Sift in the flour, cocoa and salt and fold until just combined.','Pour into the tin and bake for 22 to 25 minutes, until just set in the middle. Cool completely before cutting into 16.']},
+ {id:'rice-pudding',title:'Creamy rice pudding',tags:['dessert'],servings:4,prep:5,cook:40,
+  ing:['100 g short-grain rice|rice','1 l milk','60 g sugar','1 tsp vanilla extract','½ tsp cinnamon'],
+  steps:['Put the rice, milk and sugar in a pot and bring to a gentle simmer.','Cook on low for 35 to 40 minutes, stirring often so it doesn’t stick, until thick and creamy.','Stir in the vanilla and serve warm or cold, dusted with cinnamon.']}
+];
 function seedStarters(){
-  try{if(localStorage.getItem('martha.starters.v1'))return}catch(_){return}
+  for(const[flag,list]of[['martha.starters.v1',STARTERS],['martha.starters.v2',STARTERS2]])seedBatch(flag,list);
+}
+function seedBatch(flag,list){
+  try{if(localStorage.getItem(flag))return}catch(_){return}
   let n=0;
-  for(const m of STARTERS){
+  for(const m of list){
     const id='r-starter-'+m.id;if(S.recipes.has(id))continue;
     const lines=m.ing.map(t=>{const[a,b]=t.split('|');const l=parseLine(a);if(l&&b)l.ing=b;return l}).filter(Boolean);
     S.recipes.set(id,{title:m.title,servings:m.servings,prep:m.prep,cook:m.cook,tags:m.tags,lines,steps:m.steps,original:false,starter:true,src:'Martha starter meals',notes:[],fav:false,created:Date.now(),updated:Date.now()});n++;
   }
-  try{localStorage.setItem('martha.starters.v1','1')}catch(_){}
+  try{localStorage.setItem(flag,'1')}catch(_){}
   if(n)saveNow();
 }
 
